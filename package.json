@@ -1,0 +1,75 @@
+{
+  "name": "puissance5",
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.28.2",
+  "main": "expo-router/entry",
+  "engines": {
+    "node": ">=20.19.0 <21"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-community/datetimepicker": "8.6.0",
+    "expo": "~55.0.26",
+    "expo-camera": "~55.0.19",
+    "expo-constants": "~55.0.16",
+    "expo-crypto": "~55.0.15",
+    "expo-file-system": "~55.0.22",
+    "expo-font": "~55.0.8",
+    "expo-haptics": "~55.0.14",
+    "expo-linking": "~55.0.15",
+    "expo-location": "~55.1.10",
+    "expo-network": "~55.0.14",
+    "expo-notifications": "~55.0.23",
+    "expo-print": "~55.0.15",
+    "expo-router": "~55.0.16",
+    "expo-secure-store": "~55.0.14",
+    "expo-sharing": "~55.0.20",
+    "expo-status-bar": "~55.0.6",
+    "lucide-react-native": "^1.16.0",
+    "nativewind": "^4.2.4",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-native": "0.83.6",
+    "react-native-css-interop": "0.2.4",
+    "react-native-reanimated": "4.2.1",
+    "react-native-safe-area-context": "~5.6.2",
+    "react-native-screens": "4.23.0",
+    "react-native-svg": "15.15.3",
+    "react-native-web": "^0.21.2",
+    "react-native-worklets": "0.7.4"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.2",
+    "eslint": "^9.39.4",
+    "eslint-config-expo": "~55.0.1",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~5.9.3"
+  },
+  "scripts": {
+    "postinstall": "node scripts/patch-react-native-css-interop.js",
+    "start": "bash scripts/with-node.sh expo start -- --clear",
+    "android": "bash scripts/with-node.sh expo start --android --clear",
+    "ios": "bash scripts/with-node.sh expo start --ios --clear",
+    "web": "bash scripts/with-node.sh expo start --web --clear",
+    "build:web": "bash scripts/with-node.sh expo export -p web",
+    "vercel-build": "pnpm run build:web",
+    "eas": "bash scripts/with-node.sh pnpm dlx eas-cli",
+    "android:doctor": "bash -lc 'set -e; echo \"Android build prerequisites\"; echo \"- Node: $(node -v)\"; echo \"- pnpm: $(pnpm -v)\"; if java -version >/dev/null 2>&1; then echo \"- Java: OK\"; else echo \"- Java: MISSING\"; echo \"  Fix (Homebrew): brew install --cask temurin@17\"; echo \"  Verify: java -version\"; fi; if [[ -n \"${ANDROID_SDK_ROOT:-}\" ]]; then echo \"- ANDROID_SDK_ROOT: ${ANDROID_SDK_ROOT}\"; elif [[ -n \"${ANDROID_HOME:-}\" ]]; then echo \"- ANDROID_HOME: ${ANDROID_HOME}\"; elif [[ -d \"$HOME/Library/Android/sdk\" ]]; then echo \"- Android SDK: found at $HOME/Library/Android/sdk\"; else echo \"- Android SDK: MISSING\"; echo \"  Fix (Homebrew): brew install --cask android-studio\"; echo \"  Then open Android Studio once to install SDK + accept licenses.\"; echo \"  Expected SDK path: $HOME/Library/Android/sdk\"; fi; echo \"\"; echo \"Cloud fallback (may queue on free tier): pnpm run apk:cloud\"; true'",
+    "apk:cloud": "bash scripts/with-node.sh pnpm dlx eas-cli build --platform android --profile preview",
+    "apk:local": "bash -lc 'java -version >/dev/null 2>&1 || { echo \"ERROR: Java (JDK) non install\u00e9. Installe un JDK 17 (Temurin) ou configure JAVA_HOME puis relance. (brew install --cask temurin@17)\"; exit 1; }; if [[ -z \"${ANDROID_HOME:-}\" && -z \"${ANDROID_SDK_ROOT:-}\" && ! -d \"$HOME/Library/Android/sdk\" ]]; then echo \"ERROR: Android SDK introuvable. Installe Android Studio + SDK puis relance. (brew install --cask android-studio)\"; exit 1; fi; bash scripts/with-node.sh env NODE_ENV=production pnpm dlx eas-cli build --platform android --profile preview --local'",
+    "apk": "bash -lc 'pnpm run android:doctor; pnpm run apk:local'",
+    "lint": "expo lint",
+    "typecheck": "tsc --noEmit",
+    "test": "bash scripts/with-node.sh pnpm run typecheck && bash scripts/with-node.sh pnpm run lint"
+  },
+  "volta": {
+    "node": "20.19.4",
+    "pnpm": "10.28.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "expo-font": "55.0.8"
+    }
+  },
+  "private": true
+}
